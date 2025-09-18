@@ -1,8 +1,16 @@
-console.log('Hello, TypeScript Node.js with Prisma!');
+import { initializeDatabase } from './lib/database';
 
-function greet(name: string): string {
-  return `Hello, ${name}!`;
+async function main(): Promise<void> {
+  console.log('🚀 Starting Vehicle Management System...');
+
+  // Initialize database connection
+  await initializeDatabase();
+
+  console.log('🎉 Application started successfully!');
 }
 
-const message = greet('World');
-console.log(message);
+// Start the application
+main().catch((error) => {
+  console.error('💥 Application failed to start:', error);
+  process.exit(1);
+});
