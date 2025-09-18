@@ -3,4 +3,11 @@ dist/
 *.log
 .env
 .DS_Store
+
+# Database
+*.db
+*.db-journal
+
+# Prisma
+prisma/migrations/
 .vscode

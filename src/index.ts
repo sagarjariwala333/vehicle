@@ -1,4 +1,4 @@
-console.log('Hello, TypeScript Node.js!');
+console.log('Hello, TypeScript Node.js with Prisma!');
 
 function greet(name: string): string {
   return `Hello, ${name}!`;

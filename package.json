@@ -12,11 +12,18 @@
         "lint:fix": "eslint src/**/*.ts --fix",
         "format": "prettier --write src/**/*.ts",
         "format:check": "prettier --check src/**/*.ts",
-        "prepare": "husky install"
+        "prepare": "husky install",
+        "db:generate": "prisma generate",
+        "db:push": "prisma db push",
+        "db:migrate": "prisma migrate dev",
+        "db:studio": "prisma studio"
     },
     "keywords": [],
     "author": "",
     "license": "ISC",
+    "dependencies": {
+        "@prisma/client": "^5.0.0"
+    },
     "devDependencies": {
         "@types/node": "^20.0.0",
         "typescript": "^5.0.0",
@@ -29,6 +36,7 @@
         "husky": "^8.0.0",
         "lint-staged": "^15.0.0",
         "@commitlint/cli": "^18.0.0",
-        "@commitlint/config-conventional": "^18.0.0"
+        "@commitlint/config-conventional": "^18.0.0",
+        "prisma": "^5.0.0"
     }
 }
