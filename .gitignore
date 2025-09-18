@@ -8,6 +8,4 @@ dist/
 *.db
 *.db-journal
 
-# Prisma
-prisma/migrations/
 .vscode
