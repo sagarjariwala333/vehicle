@@ -6,7 +6,25 @@ export {
   validateEmail,
   validatePhone,
   validateRegistrationNumber,
+  sanitizeInput,
+  validateRateLimit,
 } from './validation';
+
+// Export express-validator middleware
+export {
+  handleValidationErrors,
+  validateUUIDParam,
+  validateCreateUser,
+  validateUpdateUser,
+  validateCreateVehicleType,
+  validateUpdateVehicleType,
+  validateCreateVehicle,
+  validateUpdateVehicle,
+  validateCreateBooking,
+  validateUpdateBooking,
+  validatePagination,
+  validateSearch,
+} from './expressValidation';
 
 // Export error classes
 export {

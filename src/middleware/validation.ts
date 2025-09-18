@@ -99,3 +99,62 @@ export const validateRegistrationNumber = (
 
   next();
 };
+// Sanitization helpers
+export const sanitizeInput = (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): void => {
+  // Trim whitespace from string fields
+  const trimFields = (obj: any): any => {
+    if (typeof obj === 'string') {
+      return obj.trim();
+    }
+    if (Array.isArray(obj)) {
+      return obj.map(trimFields);
+    }
+    if (obj && typeof obj === 'object') {
+      const trimmed: any = {};
+      for (const key in obj) {
+        if (Object.prototype.hasOwnProperty.call(obj, key)) {
+          trimmed[key] = trimFields(obj[key]);
+        }
+      }
+      return trimmed;
+    }
+    return obj;
+  };
+
+  if (req.body) {
+    req.body = trimFields(req.body);
+  }
+
+  next();
+};
+
+// Rate limiting validation
+export const validateRateLimit = (
+  maxRequests: number,
+  windowMs: number
+): ((req: Request, res: Response, next: NextFunction) => void) => {
+  const requests = new Map<string, { count: number; resetTime: number }>();
+
+  return (req: Request, res: Response, next: NextFunction): void => {
+    const clientId = req.ip || 'unknown';
+    const now = Date.now();
+    const clientData = requests.get(clientId);
+
+    if (!clientData || now > clientData.resetTime) {
+      requests.set(clientId, { count: 1, resetTime: now + windowMs });
+      next();
+      return;
+    }
+
+    if (clientData.count >= maxRequests) {
+      throw new ValidationError('Too many requests. Please try again later.');
+    }
+
+    clientData.count++;
+    next();
+  };
+};
