@@ -1,0 +1,61 @@
+import express from 'express';
+import cors from 'cors';
+import { initializeDatabase } from './lib/database';
+import { errorHandler, notFoundHandler, sanitizeInput } from './middleware';
+import userRoutes from './routes/users';
+import vehicleTypesRoutes from './routes/vehicleTypes';
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+// Middleware
+app.use(cors());
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true }));
+app.use(sanitizeInput);
+
+// Health check endpoint
+app.get('/health', (req, res) => {
+  res.json({
+    status: 'OK',
+    timestamp: new Date().toISOString(),
+    uptime: process.uptime(),
+  });
+});
+
+// API Routes
+app.use('/api/vehicle-types', vehicleTypesRoutes);
+app.use('/api/users', userRoutes);
+
+// 404 handler for undefined routes
+app.use(notFoundHandler);
+
+// Global error handler (must be last)
+app.use(errorHandler);
+
+// Start server
+async function startServer(): Promise<void> {
+  try {
+    // Initialize database connection
+    await initializeDatabase();
+
+    app.listen(PORT, () => {
+      console.log(`🚀 Server running on port ${PORT}`);
+      console.log(`📊 Health check: http://localhost:${PORT}/health`);
+      console.log(
+        `🚗 Vehicle Types API: http://localhost:${PORT}/api/vehicle-types`
+      );
+      console.log(`👥 Users API: http://localhost:${PORT}/api/users`);
+    });
+  } catch (error) {
+    console.error('❌ Failed to start server:', error);
+    process.exit(1);
+  }
+}
+
+// Start the server if this file is run directly
+if (require.main === module) {
+  startServer();
+}
+
+export default app;
