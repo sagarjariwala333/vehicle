@@ -7,6 +7,7 @@ import userRoutes from './routes/users';
 import vehicleTypesRoutes from './routes/vehicleTypes';
 import vehicleRoutes from './routes/vehicles';
 import bookingRoutes from './routes/bookings';
+import formRoutes from './routes/form';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -31,6 +32,7 @@ app.use('/api/vehicle-types', vehicleTypesRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/vehicles', vehicleRoutes);
 app.use('/api/bookings', bookingRoutes);
+app.use('/api/form', formRoutes);
 
 // 404 handler for undefined routes
 app.use(notFoundHandler);
@@ -55,6 +57,7 @@ async function startServer(): Promise<void> {
       console.log(`👥 Users API: http://localhost:${PORT}/api/users`);
       console.log(`🚙 Vehicles API: http://localhost:${PORT}/api/vehicles`);
       console.log(`📅 Bookings API: http://localhost:${PORT}/api/bookings`);
+      console.log(`📝 Form API: http://localhost:${PORT}/api/form`);
     });
   } catch (error) {
     console.error('❌ Failed to start server:', error);

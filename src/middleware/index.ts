@@ -24,6 +24,12 @@ export {
   validateUpdateBooking,
   validatePagination,
   validateSearch,
+  validateFormSubmission,
+  validateAvailabilityCheck,
+  validateWheelsParam,
+  validateSearchQuery,
+  validateEmailParam,
+  validateNameParam,
 } from './expressValidation';
 
 // Export error classes
