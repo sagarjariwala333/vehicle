@@ -5,6 +5,8 @@ import {
   validateUpdateUser,
   validateUUIDParam,
   validatePagination,
+  validateSearchQuery,
+  validateEmailParam,
 } from '../middleware';
 import { UserController } from '../controllers/userController';
 
@@ -20,11 +22,16 @@ router.get('/', validatePagination, asyncHandler(UserController.getAll));
 router.get('/stats', asyncHandler(UserController.getStats));
 
 // GET /api/users/search/:query - Search users by name or email
-router.get('/search/:query', asyncHandler(UserController.search));
+router.get(
+  '/search/:query',
+  validateSearchQuery('query'),
+  asyncHandler(UserController.search)
+);
 
 // GET /api/users/check-email/:email - Check if email is available
 router.get(
   '/check-email/:email',
+  validateEmailParam('email'),
   asyncHandler(UserController.checkEmailAvailability)
 );
 

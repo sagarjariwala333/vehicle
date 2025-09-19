@@ -5,6 +5,8 @@ import {
   validateUpdateVehicleType,
   validateUUIDParam,
   validatePagination,
+  validateWheelsParam,
+  validateNameParam,
 } from '../middleware';
 import { VehicleTypeController } from '../controllers/vehicleTypeController';
 
@@ -21,11 +23,16 @@ router.post(
 router.get('/', validatePagination, asyncHandler(VehicleTypeController.getAll));
 
 // GET /api/vehicle-types/wheels/:wheels - Get vehicle types by number of wheels
-router.get('/wheels/:wheels', asyncHandler(VehicleTypeController.getByWheels));
+router.get(
+  '/wheels/:wheels',
+  validateWheelsParam('wheels'),
+  asyncHandler(VehicleTypeController.getByWheels)
+);
 
 // GET /api/vehicle-types/check-name/:name - Check if vehicle type name is available
 router.get(
   '/check-name/:name',
+  validateNameParam('name'),
   asyncHandler(VehicleTypeController.checkNameAvailability)
 );
 

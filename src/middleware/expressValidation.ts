@@ -324,3 +324,137 @@ export const validateSearch = [
 
   handleValidationErrors,
 ];
+// Form validation rules
+export const validateFormSubmission = [
+  body('first_name')
+    .trim()
+    .isLength({ min: 1, max: 100 })
+    .withMessage('First name must be between 1 and 100 characters')
+    .matches(/^[a-zA-Z\s]+$/)
+    .withMessage('First name can only contain letters and spaces'),
+
+  body('last_name')
+    .trim()
+    .isLength({ min: 1, max: 100 })
+    .withMessage('Last name must be between 1 and 100 characters')
+    .matches(/^[a-zA-Z\s]+$/)
+    .withMessage('Last name can only contain letters and spaces'),
+
+  body('email')
+    .optional()
+    .isEmail()
+    .withMessage('Must be a valid email address')
+    .normalizeEmail()
+    .isLength({ max: 255 })
+    .withMessage('Email must not exceed 255 characters'),
+
+  body('phone')
+    .optional()
+    .matches(/^\+?[\d\s\-()]{10,20}$/)
+    .withMessage('Phone number must be between 10-20 characters'),
+
+  body('vehicle_id').isUUID(4).withMessage('Vehicle ID must be a valid UUID'),
+
+  body('start_date')
+    .isISO8601()
+    .withMessage('Start date must be a valid ISO 8601 date')
+    .custom((value) => {
+      const startDate = new Date(value);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      if (startDate < today) {
+        throw new Error('Start date cannot be in the past');
+      }
+      return true;
+    }),
+
+  body('end_date')
+    .isISO8601()
+    .withMessage('End date must be a valid ISO 8601 date')
+    .custom((value, { req }) => {
+      const startDate = new Date(req.body.start_date);
+      const endDate = new Date(value);
+
+      if (endDate <= startDate) {
+        throw new Error('End date must be after start date');
+      }
+
+      return true;
+    }),
+
+  handleValidationErrors,
+];
+
+// Availability check validation
+export const validateAvailabilityCheck = [
+  body('vehicle_id').isUUID(4).withMessage('Vehicle ID must be a valid UUID'),
+
+  body('start_date')
+    .isISO8601()
+    .withMessage('Start date must be a valid ISO 8601 date'),
+
+  body('end_date')
+    .isISO8601()
+    .withMessage('End date must be a valid ISO 8601 date')
+    .custom((value, { req }) => {
+      const startDate = new Date(req.body.start_date);
+      const endDate = new Date(value);
+
+      if (endDate <= startDate) {
+        throw new Error('End date must be after start date');
+      }
+
+      return true;
+    }),
+
+  handleValidationErrors,
+];
+
+// Wheels parameter validation
+export const validateWheelsParam = (
+  paramName: string = 'wheels'
+): ValidationChain => {
+  return param(paramName)
+    .isInt({ min: 2, max: 4 })
+    .withMessage('Wheels must be either 2 or 4')
+    .custom((value) => {
+      if (![2, 4].includes(parseInt(value))) {
+        throw new Error('Wheels must be either 2 or 4');
+      }
+      return true;
+    });
+};
+
+// Search query validation
+export const validateSearchQuery = (
+  paramName: string = 'query'
+): ValidationChain => {
+  return param(paramName)
+    .trim()
+    .isLength({ min: 1, max: 100 })
+    .withMessage('Search query must be between 1 and 100 characters')
+    .escape();
+};
+
+// Email parameter validation
+export const validateEmailParam = (
+  paramName: string = 'email'
+): ValidationChain => {
+  return param(paramName)
+    .isEmail()
+    .withMessage('Must be a valid email address')
+    .normalizeEmail();
+};
+
+// Name parameter validation
+export const validateNameParam = (
+  paramName: string = 'name'
+): ValidationChain => {
+  return param(paramName)
+    .trim()
+    .isLength({ min: 1, max: 100 })
+    .withMessage('Name must be between 1 and 100 characters')
+    .matches(/^[a-zA-Z\s]+$/)
+    .withMessage('Name can only contain letters and spaces');
+};
